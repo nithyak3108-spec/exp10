@@ -19,12 +19,13 @@ pipeline {
             }
         }
 
-        stage('3. Build & Tag Docker Image') {
-            steps {
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
-            }
-        }
-
+    stage('Check Docker') {
+    steps {
+        bat 'where docker'
+        bat 'docker --version'
+        bat 'docker ps'
+    }
+}
         stage('4. Push Image to Registry') {
             steps {
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
